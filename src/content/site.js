@@ -1,5 +1,5 @@
 // Links, navigation and footer content shared by every page.
-// Paths starting with "/" are app routes; "/legal" and social links are placeholders.
+// Paths starting with "/" are app routes; social links are placeholders.
 
 export const siteLinks = {
   home: '/',

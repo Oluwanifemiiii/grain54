@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
 import ProgrammePage from './pages/ProgrammePage.jsx';
+import LegalPage from './pages/LegalPage.jsx';
 import { siteLinks } from './content/site.js';
 
 /**
@@ -32,6 +33,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path={siteLinks.programme} element={<ProgrammePage />} />
+        <Route path="/legal" element={<LegalPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

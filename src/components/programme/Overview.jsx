@@ -1,19 +1,13 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Container, PlayIcon, SectionHeading } from '../ui.jsx';
 
 /**
- * Overview with the programme film. Pass `videoSrc` (and optionally `poster`)
- * once the film exists; until then the frame shows a labelled placeholder.
+ * Overview with the programme film, hosted on YouTube. Shows the video's
+ * thumbnail with our own play button, and only loads the YouTube player
+ * once the visitor clicks play (keeps the page light).
  */
-export default function Overview({ videoSrc, poster, duration }) {
-  const videoRef = useRef(null);
+export default function Overview({ youtubeId, title = 'Programme overview', duration }) {
   const [playing, setPlaying] = useState(false);
-
-  const play = () => {
-    if (!videoRef.current) return;
-    videoRef.current.play();
-    setPlaying(true);
-  };
 
   return (
     <Container as="section" id="film" className="section split split--video">
@@ -29,33 +23,34 @@ export default function Overview({ videoSrc, poster, duration }) {
       </div>
 
       <div className="video">
-        {videoSrc ? (
-          <video
-            ref={videoRef}
+        {playing ? (
+          <iframe
             className="video__media"
-            src={videoSrc}
-            poster={poster}
-            controls={playing}
-            preload="metadata"
-            onPause={() => setPlaying(false)}
-            onPlay={() => setPlaying(true)}
+            src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            style={{ border: 0 }}
           />
         ) : (
-          <span className="video__placeholder">[Programme overview video · poster frame]</span>
-        )}
-        {!playing && (
           <>
+            <img
+              className="video__media"
+              src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
+              alt=""
+              loading="lazy"
+            />
             <div aria-hidden="true" className="video__shade" />
             <button
               type="button"
               className="video__play"
-              aria-label="Play the programme overview"
-              onClick={play}
-              disabled={!videoSrc}
+              aria-label={`Play video: ${title}`}
+              onClick={() => setPlaying(true)}
             >
               <PlayIcon size={34} color="#25308A" />
             </button>
-            <span className="video__time">{duration ?? '[__:__]'}</span>
+            {duration && <span className="video__time">{duration}</span>}
           </>
         )}
       </div>

@@ -20,7 +20,11 @@ export default function ProgrammePage() {
       />
       <main>
         <Hero />
-        <Overview />
+        <Overview
+          youtubeId="ACWixWZWFfg"
+          title="Africa Agribusiness Bond | Overview"
+          duration="2:32"
+        />
         <AtAGlance />
         <InvestmentFocus />
         <HowItWorks />

@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/legal", "destination": "/legal/index.html" },
+    {
+      "source": "/programmes/africa-agribusiness-bond",
+      "destination": "/programmes/africa-agribusiness-bond/index.html"
+    },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
 }

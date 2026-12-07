@@ -10,10 +10,11 @@ import Esg from '../components/home/Esg.jsx';
 import About from '../components/home/About.jsx';
 import PartnerCta from '../components/home/PartnerCta.jsx';
 import Contact from '../components/home/Contact.jsx';
+import { seo } from '../content/seo.js';
 import usePageTitle from './usePageTitle.js';
 
 export default function HomePage() {
-  usePageTitle('Grain54 · Financing the Future of African Agriculture');
+  usePageTitle(seo.home.title);
   return (
     <div className="page page--home">
       <Header showProgress />

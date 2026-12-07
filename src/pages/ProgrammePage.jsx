@@ -8,10 +8,11 @@ import HowItWorks from '../components/programme/HowItWorks.jsx';
 import Governance from '../components/programme/Governance.jsx';
 import Partners from '../components/programme/Partners.jsx';
 import { programmeNav } from '../content/programme.js';
+import { seo } from '../content/seo.js';
 import usePageTitle from './usePageTitle.js';
 
 export default function ProgrammePage() {
-  usePageTitle('Africa Agribusiness Bond · Grain54');
+  usePageTitle(seo.programme.title);
   return (
     <div className="page page--programme">
       <Header

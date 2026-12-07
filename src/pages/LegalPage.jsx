@@ -2,6 +2,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import { Container, SmartLink } from '../components/ui.jsx';
 import { siteLinks } from '../content/site.js';
+import { seo } from '../content/seo.js';
 import usePageTitle from './usePageTitle.js';
 
 const LAST_UPDATED = 'November 2026';
@@ -26,7 +27,7 @@ function Section({ id, number, title, children }) {
 const ContactLink = () => <SmartLink href={siteLinks.contact}>contact form</SmartLink>;
 
 export default function LegalPage() {
-  usePageTitle('Legal information · Grain54');
+  usePageTitle(seo.legal.title);
   return (
     <div className="page page--legal">
       <Header />

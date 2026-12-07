@@ -11,7 +11,6 @@ const EMPTY = {
   name: '',
   organisation: '',
   email: '',
-  phone: '',
   role: '',
   country: '',
   message: '',
@@ -27,9 +26,9 @@ function validate(v) {
   return errors;
 }
 
-function Field({ id, label, error, children, wide = false }) {
+function Field({ id, label, error, children, wide = false, className = '' }) {
   return (
-    <div className={`field${wide ? ' field--wide' : ''}`}>
+    <div className={`field${wide ? ' field--wide' : ''}${className ? ` ${className}` : ''}`}>
       <label htmlFor={id}>{label}</label>
       {children}
       {error && (
@@ -68,10 +67,6 @@ export default function Contact() {
       document.getElementById(id(Object.keys(found)[0]))?.focus();
       return;
     }
-    if (!ENDPOINT) {
-      setStatus('error');
-      return;
-    }
     setStatus('sending');
     try {
       const res = await fetch(ENDPOINT, {
@@ -96,9 +91,6 @@ export default function Contact() {
           <p className="body-lg">
             Tell us about your institution and objectives. The relevant team will respond directly.
           </p>
-          <div className="contact__details">
-            <span>[Phone number]</span>
-          </div>
         </div>
 
         <form className="contact-form" noValidate onSubmit={onSubmit}>
@@ -111,10 +103,7 @@ export default function Contact() {
           <Field id={id('email')} label="Email" error={errors.email}>
             <input type="email" autoComplete="email" placeholder="name@organisation.com" value={values.email} onChange={set('email')} {...a11y('email')} />
           </Field>
-          <Field id={id('phone')} label="Phone (optional)">
-            <input type="tel" autoComplete="tel" placeholder="+000 000 000 000" value={values.phone} onChange={set('phone')} {...a11y('phone')} />
-          </Field>
-          <Field id={id('role')} label="I am a">
+          <Field id={id('role')} label="I am a" className="field--half">
             <select value={values.role} onChange={set('role')} {...a11y('role')}>
               <option value="">Choose one</option>
               {enquirerTypes.map((t) => (
@@ -122,7 +111,7 @@ export default function Contact() {
               ))}
             </select>
           </Field>
-          <Field id={id('country')} label="Country">
+          <Field id={id('country')} label="Country" className="field--half field--last-odd">
             <input type="text" autoComplete="country-name" placeholder="Where you operate" value={values.country} onChange={set('country')} {...a11y('country')} />
           </Field>
           <Field id={id('message')} label="Message" wide>
@@ -154,10 +143,7 @@ export default function Contact() {
           <div className="contact-form__footer">
             <p className="contact-form__note" role="status" aria-live="polite">
               {status === 'sent' && 'Thank you. Your message has been sent.'}
-              {status === 'error' &&
-                (ENDPOINT
-                  ? 'Something went wrong sending your message. Please try again.'
-                  : 'Online enquiries aren’t connected yet. Please contact us by phone.')}
+              {status === 'error' && 'Something went wrong sending your message. Please try again.'}
               {(status === 'idle' || status === 'sending') &&
                 'We typically respond within a few working days.'}
             </p>

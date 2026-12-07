@@ -1309,8 +1309,10 @@ a:hover {
   background: var(--white);
   padding: 36px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  /* 6 tracks: fields span 2 (three per row) or 3 (--half, two per row). */
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
+  container-type: inline-size;
 }
 .field {
   display: flex;
@@ -1318,8 +1320,29 @@ a:hover {
   gap: 8px;
   min-width: 0;
 }
-.field--wide {
+.contact-form > .field {
+  grid-column: span 2;
+}
+.contact-form > .field--half {
+  grid-column: span 3;
+}
+.field--wide,
+.contact-form > .field--wide {
   grid-column: 1 / -1;
+}
+/* Narrower form: two per row, and the lone last field goes full width. */
+@container (max-width: 720px) {
+  .contact-form > .field:not(.field--wide) {
+    grid-column: span 3;
+  }
+  .contact-form > .field.field--last-odd {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 480px) {
+  .contact-form > .field.field {
+    grid-column: 1 / -1;
+  }
 }
 .field > label:not(.consent) {
   font-size: 14px;

@@ -10,10 +10,10 @@
 //   AIRTABLE_TABLE    – table name or id, e.g. "Enquiries"
 //
 // The table needs these fields (names must match exactly):
-//   Name, Organisation, Email, Phone, Role, Country, Message, Consent (checkbox)
+//   Name, Organisation, Email, Role, Country, Message, Consent (checkbox)
 // Add a "Created time" field too if you want a submission timestamp.
 
-const MAX_LEN = { name: 200, organisation: 200, email: 320, phone: 50, role: 100, country: 100, message: 5000 };
+const MAX_LEN = { name: 200, organisation: 200, email: 320, role: 100, country: 100, message: 5000 };
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -53,7 +53,6 @@ export async function POST(request) {
     Name: v.name,
     Organisation: v.organisation,
     Email: v.email,
-    Phone: v.phone,
     Role: v.role,
     Country: v.country,
     Message: v.message,
